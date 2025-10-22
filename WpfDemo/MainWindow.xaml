@@ -1,0 +1,87 @@
+﻿<Window x:Class="WpfDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfDemo"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="QUẢN LÝ DANH MỤC SẢN PHẨM" 
+                       VerticalAlignment="Center" 
+                       HorizontalAlignment="Left"
+                       FontSize="18" 
+                       FontWeight="Bold"/>
+
+            <StackPanel Grid.Column="1" 
+                        Orientation="Horizontal" 
+                        VerticalAlignment="Center">
+
+                <Button Content="➕ Thêm Mới" 
+                        Margin="5" 
+                        Padding="10,5" 
+                        Click="Add_Click"/>
+
+                <Button Content="🗑️ Xóa" 
+                        Name="deleteButton" 
+                        Margin="5" 
+                        Padding="10,5" 
+                        Click="Delete_Click"
+                        IsEnabled="False"/>
+
+                <Button Content="✏️ Cập Nhật" 
+                        Name="updateButton" 
+                        Margin="5" 
+                        Padding="10,5" 
+                        IsEnabled="False"/>
+            </StackPanel>
+        </Grid>
+
+        <DataGrid Grid.Row="1"
+                  Name="productDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionChanged="productDataGrid_SelectionChanged"
+                  Margin="0,10,0,0">
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Mã SP" 
+                                    Binding="{Binding Id}" 
+                                    IsReadOnly="True"
+                                    Width="50"/>
+
+                <DataGridTextColumn Header="Tên Sản Phẩm" 
+                                    Binding="{Binding Name}" 
+                                    Width="*"/>
+                <DataGridTextColumn Header="Giá" 
+                                    Binding="{
+                                        Binding Price
+                                        , StringFormat=C0}" 
+                                    Width="100"/>
+
+                <DataGridTextColumn Header="Tồn Kho" 
+                                    Binding="{Binding Stock}" 
+                                    Width="70"/>
+
+                <DataGridTextColumn Header="Ngày Tạo" 
+                                    Binding="{
+                                        Binding DateCreated
+                                        , StringFormat=\{0:dd/MM/yyyy\}}" 
+                                    Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</Window>
